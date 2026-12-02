@@ -169,48 +169,46 @@ call :log "=================================================="
 call :log "  РЕКОМЕНДАЦИИ: ИЗЛИШНЕЕ ПО (ПРОВЕРИТЬ)"
 call :log "=================================================="
 
-REM 1. Игры
+REM 1. Игры (Заменено на прямые проверки)
 call :log "--- Игровое ПО и платформы ---"
 set "found_games="
-for %%G in ("Steam" "Epic Games" "GOG" "Origin" "Ubisoft" "Battle.net" "Riot" "game" "gaming") do (
-    findstr /i /c:%%~G "%CLEANAPPS%" >nul && (
-        call :log "  - Найдено: %%~G"
-        set "found_games=1"
-    )
-)
+findstr /i /c:"Steam" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Steam" & set "found_games=1")
+findstr /i /c:"Epic Games" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Epic Games" & set "found_games=1")
+findstr /i /c:"GOG" "%CLEANAPPS%" >nul && (call :log "  - Найдено: GOG" & set "found_games=1")
+findstr /i /c:"Origin" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Origin" & set "found_games=1")
+findstr /i /c:"Ubisoft" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Ubisoft" & set "found_games=1")
+findstr /i /c:"Battle.net" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Battle.net" & set "found_games=1")
+findstr /i /c:"Riot" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Riot" & set "found_games=1")
+findstr /i /c:"game" "%CLEANAPPS%" >nul && (call :log "  - Найдено: game" & set "found_games=1")
+findstr /i /c:"gaming" "%CLEANAPPS%" >nul && (call :log "  - Найдено: gaming" & set "found_games=1")
 if not defined found_games call :log "  Программ этой группы не обнаружено."
 
 REM 2. Торренты
 call :log "--- Торрент-клиенты и файлообменники ---"
 set "found_torrent="
-for %%T in ("torrent" "uTorrent" "BitTorrent" "qBittorrent" "Vuze") do (
-    findstr /i /c:%%~T "%CLEANAPPS%" >nul && (
-        call :log "  - Найдено: %%~T"
-        set "found_torrent=1"
-    )
-)
+findstr /i /c:"torrent" "%CLEANAPPS%" >nul && (call :log "  - Найдено: torrent" & set "found_torrent=1")
+findstr /i /c:"uTorrent" "%CLEANAPPS%" >nul && (call :log "  - Найдено: uTorrent" & set "found_torrent=1")
+findstr /i /c:"BitTorrent" "%CLEANAPPS%" >nul && (call :log "  - Найдено: BitTorrent" & set "found_torrent=1")
+findstr /i /c:"qBittorrent" "%CLEANAPPS%" >nul && (call :log "  - Найдено: qBittorrent" & set "found_torrent=1")
+findstr /i /c:"Vuze" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Vuze" & set "found_torrent=1")
 if not defined found_torrent call :log "  Программ этой группы не обнаружено."
 
 REM 3. Мессенджеры
 call :log "--- Мессенджеры и личное общение ---"
 set "found_msg="
-for %%M in ("Discord" "Telegram" "WhatsApp" "Viber" "Skype") do (
-    findstr /i /c:%%~M "%CLEANAPPS%" >nul && (
-        call :log "  - Найдено: %%~M (проверьте, входит ли в корпоративный стандарт)"
-        set "found_msg=1"
-    )
-)
+findstr /i /c:"Discord" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Discord (проверьте стандарт)" & set "found_msg=1")
+findstr /i /c:"Telegram" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Telegram (проверьте стандарт)" & set "found_msg=1")
+findstr /i /c:"WhatsApp" "%CLEANAPPS%" >nul && (call :log "  - Найдено: WhatsApp (проверьте стандарт)" & set "found_msg=1")
+findstr /i /c:"Viber" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Viber (проверьте стандарт)" & set "found_msg=1")
+findstr /i /c:"Skype" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Skype (проверьте стандарт)" & set "found_msg=1")
 if not defined found_msg call :log "  Программ этой группы не обнаружено."
 
-REM 4. Развлечения
+REM 4. Развлечения (Заменено на прямые проверки)
 call :log "--- Развлечения и оформление ---"
 set "found_ent="
-for %%E in ("Wallpaper Engine" "OBS" "Soundpad") do (
-    findstr /i /c:%%~E "%CLEANAPPS%" >nul && (
-        call :log "  - Найдено: %%~E"
-        set "found_ent=1"
-    )
-)
+findstr /i /c:"Wallpaper Engine" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Wallpaper Engine" & set "found_ent=1")
+findstr /i /c:"OBS" "%CLEANAPPS%" >nul && (call :log "  - Найдено: OBS" & set "found_ent=1")
+findstr /i /c:"Soundpad" "%CLEANAPPS%" >nul && (call :log "  - Найдено: Soundpad" & set "found_ent=1")
 if not defined found_ent call :log "  Программ этой группы не обнаружено."
 
 call :log ""
