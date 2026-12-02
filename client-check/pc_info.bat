@@ -5,7 +5,7 @@ setlocal enabledelayedexpansion
 REM ==================================================
 REM Тема: Диагностика клиентского компьютера (с аудитом ПО)
 REM Выполнил: Нацаев Сергей
-REM Дата: 02.12.2026
+REM Дата: 2026
 REM ==================================================
 
 set "REPORT=%~dp0pc_report.txt"
@@ -25,6 +25,8 @@ call :log ""
 
 REM --- Сбор данных об ОС ---
 call :log "--- Операционная система ---"
+set "os_name="
+set "os_ver="
 for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).Caption"`) do set "os_name=%%A"
 for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).Version"`) do set "os_ver=%%A"
 
@@ -63,12 +65,19 @@ if not defined total_ram (
 )
 call :log ""
 
-REM --- Сбор данных о диске ---
+REM --- Сбор данных о диске (Исправленный блок) ---
 call :log "--- Диск C ---"
 set "total_disk="
 set "free_disk="
-for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_LogicalDisk -Filter ""DeviceID='C:'"").Size/1GB)"`) do set "total_disk=%%A"
-for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_LogicalDisk -Filter ""DeviceID='C:'"").FreeSpace/1GB)"`) do set "free_disk=%%A"
+
+powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_LogicalDisk -Filter 'DeviceID=''C:''').Size/1GB)" > "%~dp0disk_size.tmp"
+powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_LogicalDisk -Filter 'DeviceID=''C:''').FreeSpace/1GB)" > "%~dp0disk_free.tmp"
+
+set /p total_disk=<"%~dp0disk_size.tmp"
+set /p free_disk=<"%~dp0disk_free.tmp"
+
+del "%~dp0disk_size.tmp"
+del "%~dp0disk_free.tmp"
 
 if not defined total_disk (
     call :log "Не удалось получить данные о диске C."
